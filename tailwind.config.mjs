@@ -12,6 +12,7 @@ export default {
       },
       fontFamily: {
         "sans": ["Inter", ...defaultTheme.fontFamily.sans],
+        "serif": ["Newsreader", ...defaultTheme.fontFamily.serif],
       },
       typography: {
         DEFAULT: {

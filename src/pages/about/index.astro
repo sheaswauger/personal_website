@@ -1,0 +1,216 @@
+---
+import { Image } from "astro:assets"
+import PageLayout from "@layouts/PageLayout.astro"
+import HalftoneHDivider from "@components/HalftoneHDivider.astro"
+import { ABOUT, SOCIALS } from "@consts"
+import portrait from "@assets/about/portrait.jpg"
+
+const email = SOCIALS.find((social) => social.NAME === "Email")
+
+const current = [
+  {
+    title: "Doctoral candidate, Education and Critical Studies",
+    detail: "University of Colorado Denver",
+    when: "Now",
+  },
+  {
+    title: "Local Responses to Mass Violence",
+    detail: "Research Team Grant, CU Denver Office of Research Services",
+    when: "2026",
+  },
+  {
+    title: "AI and Data Policy Lead",
+    detail: "EchoStar",
+    when: "Now",
+  },
+  {
+    title: "Co-founder",
+    detail: "Motley Prints",
+    when: "Now",
+  },
+]
+
+const shortBio =
+  "Shea Swauger is a researcher and writer working on technology, data, ethics, and education. He is the AI and Data Policy Lead at EchoStar and a doctoral candidate at CU Denver, researching school shootings in the U.S."
+
+const label = "text-[11px] uppercase tracking-widest text-white/45"
+const voice = "font-serif text-[1.3125rem] leading-[1.6] text-white/85"
+const row = "py-4 border-b border-white/[0.07] grid grid-cols-[2rem_1fr_auto] gap-4"
+const index = "font-mono text-xs text-[#d4a8bc]/30 select-none"
+const action =
+  "self-center inline-flex items-center justify-center min-h-[44px] px-4 border border-white/20 text-[#d4a8bc] text-[11px] uppercase tracking-widest hover:border-[#d4a8bc] transition-colors duration-200"
+---
+
+<PageLayout title={ABOUT.TITLE} description={ABOUT.DESCRIPTION}>
+
+  <!-- HERO: greeting on the left, portrait running to the right edge -->
+  <section class="about-hero pt-16">
+    <div class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] items-start">
+      <div class="about-hero-text animate pt-14 pb-12 pr-5 lg:pt-28 lg:pr-8">
+        <p class={label}>About</p>
+        <h1 class="display-title whitespace-nowrap mt-4">Hi there.</h1>
+        <p class="mt-4 text-2xl lg:text-[1.75rem] font-semibold text-white/90">It’s nice to meet you.</p>
+        <div class="mt-7 max-w-[31rem] font-serif text-[1.375rem] lg:text-2xl leading-[1.42] text-white/80 space-y-6">
+          <p>I’m Shea, a researcher and writer. I generally work on technology, data, ethics, and education.</p>
+          <p>I’m glad you’re here.</p>
+        </div>
+      </div>
+      <figure class="animate m-0">
+        <Image
+          src={portrait}
+          alt="Black and white photo of Shea Swauger at home, leaning on a record console and looking down, with a line-work tattoo sleeve on his forearm"
+          widths={[480, 768, 1080, 1440, 1800]}
+          sizes="(min-width: 1024px) 54vw, 100vw"
+          quality={80}
+          loading="eager"
+          class="block w-full h-auto"
+        />
+        <figcaption class={`mt-3 px-5 text-right ${label}`}>
+          2026 &middot; Photo:
+          <a
+            href="https://www.jakecoxphoto.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-white/60 hover:text-[#d4a8bc] transition-colors duration-200"
+          >Jake Cox</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="w-full max-w-[780px] mx-auto px-5 pb-24">
+
+    <!-- Letter -->
+    <section class="animate pt-20 pb-6 sm:pl-11">
+      <div class="max-w-[640px]">
+        <h2 class={label}>What I do</h2>
+        <p class={`mt-2.5 ${voice}`}>
+          I’m currently the AI and Data Policy Lead at EchoStar. That means I help decide how to use data and technology ethically and legally. I’m also a doctoral candidate in the Education and Critical Studies program at CU Denver, researching school shootings in the U.S.
+        </p>
+
+        <h2 class={`mt-9 ${label}`}>How I got here</h2>
+        <p class={`mt-2.5 ${voice}`}>
+          I’ve worked in higher education, nonprofits, government, and private industry, all with the goal of using data to solve problems and hopefully help people. Mostly, I just want to do cool shit with cool people.
+        </p>
+
+        <h2 class={`mt-9 ${label}`}>Off the clock</h2>
+        <p class={`mt-2.5 ${voice}`}>
+          I have three cats, eight chickens, an incredible kid, and I watch movies and TV like it’s my job. I co-founded
+          <a
+            href="https://motleyprints.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[#d4a8bc] hover:underline"
+          >Motley Prints</a>
+          with my partner (go check it out!). Otherwise, you’ll find me attempting carpentry or cooking with mixed success.
+        </p>
+
+        <p class={`mt-9 ${voice}`}>Thanks for reading.</p>
+        <p class="mt-1 font-serif italic text-3xl text-white/95">Shea</p>
+      </div>
+    </section>
+
+    <HalftoneHDivider />
+
+    <!-- Pull quote -->
+    <section class="animate py-10">
+      <blockquote class="font-serif text-[1.875rem] sm:text-[2.25rem] lg:text-[2.75rem] leading-[1.15] text-white/95">
+        “We have to decide that we are responsible for taking care of each other.”
+      </blockquote>
+      <p class="mt-5 text-[13px] text-white/45">
+        From
+        <a href="/blog/we-decided-this-a-long-time-ago" class="text-[#d4a8bc] hover:underline">We Decided This a Long Time Ago</a>,
+        June 2026
+      </p>
+    </section>
+
+    <HalftoneHDivider />
+
+    <!-- Currently -->
+    <section class="animate py-10">
+      <h2 class={`mb-5 ${label}`}>Currently &middot; {current.length}</h2>
+      <ul class="border-t border-white/[0.07]">
+        {current.map((entry, i) => (
+          <li class={`${row} items-start`}>
+            <span class={`${index} mt-0.5`}>{String(i + 1).padStart(2, "0")}</span>
+            <div>
+              <div class="text-sm text-white">{entry.title}</div>
+              <div class="text-xs text-white/40 mt-0.5">{entry.detail}</div>
+            </div>
+            <span class="text-xs text-white/35 text-right tabular-nums mt-0.5">{entry.when}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- For organizers and press -->
+    <section class="animate py-10">
+      <h2 class={`mb-5 ${label}`}>For organizers and press</h2>
+      <ul class="border-t border-white/[0.07]">
+        <li class={`${row} items-start`}>
+          <span class={`${index} mt-0.5`}>01</span>
+          <div>
+            <div class="text-sm text-white">Short bio</div>
+            <div class="text-xs text-white/40 mt-0.5 leading-relaxed">{shortBio}</div>
+          </div>
+          <button type="button" data-copy={shortBio} aria-live="polite" class={action}>Copy</button>
+        </li>
+        <li class={`${row} items-start`}>
+          <span class={`${index} mt-0.5`}>02</span>
+          <div>
+            <div class="text-sm text-white">Portrait</div>
+            <div class="text-xs text-white/40 mt-0.5 leading-relaxed">Black and white, high resolution. Photo: Jake Cox</div>
+          </div>
+          <a href="/downloads/shea-swauger-portrait.jpg" download class={action}>Download</a>
+        </li>
+        {email && (
+          <li class={`${row} items-start`}>
+            <span class={`${index} mt-0.5`}>03</span>
+            <div>
+              <div class="text-sm text-white">Contact</div>
+              <div class="text-xs text-white/40 mt-0.5 leading-relaxed break-all">{email.TEXT}</div>
+            </div>
+            <a href={email.HREF} class={action}>Email</a>
+          </li>
+        )}
+      </ul>
+    </section>
+
+  </div>
+
+</PageLayout>
+
+<style>
+  /* Stacked: same left edge as the rest of the page. */
+  .about-hero-text {
+    padding-left: 1.25rem;
+  }
+
+  /* Two columns: wider left margin, and the greeting has to fit its column, not the full width. */
+  @media (min-width: 1024px) {
+    .about-hero-text {
+      padding-left: 8vw;
+    }
+
+    .about-hero h1 {
+      font-size: clamp(3.5rem, 7.6vw, 7rem);
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("button[data-copy]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? "")
+        const original = button.textContent
+        button.textContent = "Copied"
+        setTimeout(() => {
+          button.textContent = original
+        }, 1500)
+      } catch {
+        // Clipboard is unavailable (insecure context or denied): leave the button unchanged.
+      }
+    })
+  })
+</script>

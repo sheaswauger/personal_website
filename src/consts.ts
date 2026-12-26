@@ -37,6 +37,12 @@ export const PRESS: Page = {
   DESCRIPTION: "Media coverage and podcast appearances.",
 }
 
+// About Page
+export const ABOUT: Page = {
+  TITLE: "About",
+  DESCRIPTION: "Who I am, what I do, and how to get in touch.",
+}
+
 // Search Page
 export const SEARCH: Page = {
   TITLE: "Search",
@@ -68,6 +74,10 @@ export const LINKS: Links = [
   {
     TEXT: "Blog",
     HREF: "/blog",
+  },
+  {
+    TEXT: "About",
+    HREF: "/about",
   },
 ]
 
